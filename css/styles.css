@@ -1,0 +1,604 @@
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+:root {
+  --primary: #3B82F6;
+  --primary-dark: #2563EB;
+  --primary-light: #93C5FD;
+  --success: #22C55E;
+  --success-light: #86EFAC;
+  --warning: #FF9F1C;
+  --warning-light: #FFDC80;
+  --dark: #0F172A;
+  --gray-dark: #475569;
+  --gray: #64748B;
+  --gray-light: #E2E8F0;
+  --light: #F8FAFC;
+  --white: #FFFFFF;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --transition: all 0.3s ease;
+}
+
+/* =========================
+   ESTILOS GENERALES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.main-content {
+  padding-top: 24px;
+}
+
+section {
+  padding: 64px 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  color: var(--gray-dark);
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+ul {
+  list-style: none;
+}
+
+/* Animaciones */
+.step-card, .result-card, .price-card, .faq-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   BANNER DE OFERTA FIJO
+========================= */
+.offer-banner {
+  background: var(--warning);
+  color: var(--dark);
+  padding: 12px 0;
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1100;
+  box-shadow: var(--shadow-sm);
+}
+
+.offer-banner p {
+  margin: 0;
+  color: var(--dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.banner-link {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.banner-link:hover {
+  color: var(--dark);
+}
+
+/* =========================
+   MENÚ DE NAVEGACIÓN
+========================= */
+.navbar {
+  background: var(--white);
+  padding: 16px 0;
+  position: fixed;
+  top: 44px; /* Altura del banner de oferta */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.navbar-scrolled {
+  box-shadow: var(--shadow-md);
+  padding: 12px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.logo i {
+  color: var(--primary);
+  margin-right: 8px;
+  font-size: 1.8rem;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--dark);
+  cursor: pointer;
+  display: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--gray-dark);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: var(--white) !important;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.nav-btn::after {
+  display: none;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: var(--white);
+  text-align: center;
+  padding: 120px 16px 80px; /* Espacio para el menú fijo */
+  margin-top: 44px; /* Altura del banner de oferta */
+}
+
+.header-content p {
+  color: var(--light);
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  max-width: 800px;
+  margin: 0 auto 24px;
+}
+
+.target-audience {
+  margin-top: 12px;
+  font-weight: 500;
+  background: rgba(255,255,255,0.15);
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+.header-btn {
+  display: inline-block;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--white);
+  color: var(--primary-dark) !important;
+  box-shadow: var(--shadow-md);
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.header-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--light);
+}
+
+/* =========================
+   BOTONES GENERALES
+========================= */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--primary);
+  color: var(--white) !important;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  font-size: 1rem;
+  min-width: 180px;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: var(--primary-dark);
+}
+
+.btn--success {
+  background: var(--success);
+}
+
+.btn--success:hover {
+  background: #16A34A;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================
+   ¿QUÉ HACEMOS?
+========================= */
+.what-we-do .main-text {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.step-card {
+  background: var(--white);
+  padding: 32px 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-number {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  line-height: 40px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin: 16px 0;
+}
+
+.demo {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 16px;
+  margin-top: 40px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 4px solid var(--primary);
+}
+
+/* =========================
+   RESULTADOS ESPERADOS
+========================= */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.result-card {
+  background: var(--white);
+  padding: 28px 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.result-card i {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.scenarios {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.scenarios h3 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.scenarios ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  padding-left: 16px;
+}
+
+.scenarios li {
+  color: var(--gray-dark);
+  position: relative;
+  padding-left: 24px;
+}
+
+.scenarios li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  color: var(--success);
+}
+
+.pilot-offer {
+  background: linear-gradient(135deg, var(--warning-light), var(--warning));
+  padding: 2.5rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pilot-offer h3 {
+  color: var(--dark);
+  margin-bottom: 16px;
+}
+
+.pilot-offer p {
+  color: var(--dark);
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* =========================
+   PRECIOS
+========================= */
+.pricing .offer-desc {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.price-card {
+  background: var(--white);
+  padding: 36px 24px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.price-card.pro {
+  border: 2px solid var(--primary);
+  background: rgba(59, 130, 246, 0.05);
+  transform: scale(1.02);
+}
+
+.pro-badge {
+  background: var(--primary);
+  color: var(--white);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 16px 0;
+}
+
+.price span {
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-weight: 400;
+  display: block;
+}
+
+.plan-desc {
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.price-card ul {
+  text-align: left;
+  padding-left: 16px;
+  margin-bottom: 24px;
+}
+
+.price-card li {
+  margin-bottom: 12px;
+  color: var(--gray-dark);
+  position: relative;
+  padding-left: 28px;
+}
+
+.price-card li i {
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+.price-card li .fa-check {
+  color: var(--success);
+}
+
+.price-card li .fa-info-circle {
+  color: var(--primary);
+}
+
+.payment-methods {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.payment-methods h3 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.payment-methods ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  justify-items: center;
+}
+
+.payment-methods li {
+  color: var(--gray-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   PROCESO Y SOPORTE
+========================= */
+.process-support {
+  background: var(--white);
+  padding: 48px 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+}
+
+.process, .support {
+  max-width: 900px
